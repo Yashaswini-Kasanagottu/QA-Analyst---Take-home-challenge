@@ -24,6 +24,8 @@ class Step1Page:
         self.summary_item = lambda text: f"[aria-label='Shipping'] span.type-body-8:has-text('{text}')"
         self.shipping_details = "//button[.//strong[@aria-label='Shipping']]"
 
+        self.next_traveler_details = "//button[text()='Next: Traveler Details']"
+
 
     def add_golf_bag(self):
         self.page.locator(self.golf_bag_add).first.click()
@@ -63,5 +65,20 @@ class Step1Page:
 
     def validate_summary(self, text):
         assert self.page.locator(self.summary_item(text)).is_visible()
+
+    def go_to_step2(self):
+        self.page.locator(self.next_traveler_details).click()
+
+    def click_continue(self):
+        locator = self.page.locator("button:has-text('Continue as a guest')")
+
+        if locator.is_visible():
+            locator.click()
+
+
+    def assert_step2_loaded(self):
+        self.page.locator("//h2[contains(text(), 'Traveler Details')]").wait_for(state="visible")
+        assert self.page.locator("//h2[contains(text(), 'Traveler Details')]").is_visible()
+        assert self.page.locator("label:has-text('First name')").is_visible()
 
     

@@ -59,6 +59,14 @@ def test_booking_step1():
         # Validate summary
         step1.validate_summary("Golf Bags")
         step1.validate_summary("Standard")
+
+        # Proceed to Step 2 by clicking the Next button after completing all Step 1 inputs
+        step1.go_to_step2()
+
+        step1.click_continue()
+        
+        # Verify that Step 2 (Traveler Details) has successfully loaded and is visible
+        step1.assert_step2_loaded()
         
 
         
